@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Educational Battlefield</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="utils.js"></script>
+    <script src="education.js"></script>
+    <script src="ai-evolution.js"></script>
+    <script src="game.js"></script>
+</head>
+<body>
+    <header>
+        <h1>AI Educational Battlefield</h1>
+        <p>Compete using evolving AI-driven units while learning strategic principles.</p>
+    </header>
+
+    <main>
+        <section id="game-container">
+            <canvas id="game" width="800" height="600"></canvas>
+        </section>
+
+        <section id="controls">
+            <button id="start-game">Start Game</button>
+            <button id="reset-game">Reset Game</button>
+            <label>
+                Strategy Input: 
+                <input type="text" id="strategy-input" placeholder="Enter strategy">
+            </label>
+            <div id="tooltip-container"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 AI Educational Battlefield</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Game initialization logic
+            const canvas = document.getElementById('game');
+            const context = canvas.getContext('2d');
+
+            let gameState = initializeGame(); // Initialize the game state right away
+            render(); // Render the initial game state
+
+            // Function to render the game state
+            function render() {
+                renderGame(context, gameState);
+            }
+
+            // Function to start the game
+            function startGame() {
+                gameState = initializeGame(); // Reset to initial game state
+                render();
+                const tooltipContainer = document.getElementById('tooltip-container');
+                tooltipContainer.innerHTML = '<p>Game has started!</p>';
+                animationLoop(); // Start the animation loop after the game has started
+            }
+
+            // Function to reset the game
+            function resetGame() {
+                gameState = resetGameState(); // Reset the game state
+                render();
+
+                // Clear educational tooltips
+                const tooltipContainer = document.getElementById('tooltip-container');
+                tooltipContainer.innerHTML = '';
+            }
+
+            // Real-time strategy input handling
+            const strategyInput = document.getElementById('strategy-input');
+            strategyInput.addEventListener('input', event => {
+                const strategy = event.target.value;
+                const tooltipContainer = document.getElementById('tooltip-container');
+                const feedback = provideStrategyFeedback(strategy, gameState); // Defined in education.js
+
+                tooltipContainer.innerHTML = `<p>${feedback}</p>`;
+                updateAIBehavior(strategy, gameState); // Defined in ai-evolution.js
+                render(); // Refresh game rendering after AI evolution
+            });
+
+            // Handle button interactions
+            document.getElementById('start-game').addEventListener('click', startGame);
+            document.getElementById('reset-game').addEventListener('click', resetGame);
+
+            // Start animation loop
+            function animationLoop() {
+                if (gameState.units && gameState.units.length > 0) {
+                    updateGameState(gameState); // Defined in game.js
+                    render(); // Render the game state after updating
+                }
+                requestAnimationFrame(animationLoop);
+            }
+        });
+    </script>
+</body>
+</html>
